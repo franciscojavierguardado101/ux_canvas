@@ -1,0 +1,13 @@
+ux_canvas.editor:
+  title: 'UX Canvas'
+  description: 'Figma-inspired design tool'
+  route_name: ux_canvas.editor
+  parent: system.admin_content
+  weight: 10
+
+ux_canvas.my_designs:
+  title: 'My Designs'
+  description: 'View your saved designs'
+  route_name: ux_canvas.list
+  parent: ux_canvas.editor
+  weight: 10

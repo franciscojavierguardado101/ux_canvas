@@ -1,0 +1,37 @@
+{#
+/**
+ * @file
+ * UX Canvas my designs page.
+ */
+#}
+<div class="uxc-my-designs-page">
+  <div class="uxc-my-designs-header">
+    <h1>My Designs</h1>
+    <a href="/ux-canvas" class="uxc-btn uxc-btn--primary">+ New Design</a>
+  </div>
+  {% if designs is empty %}
+    <div class="uxc-empty-state">
+      <div class="uxc-empty-icon">✦</div>
+      <p>No saved designs yet.</p>
+      <a href="/ux-canvas" class="uxc-btn uxc-btn--primary">Start Designing</a>
+    </div>
+  {% else %}
+    <div class="uxc-designs-grid">
+      {% for design in designs %}
+        <div class="uxc-design-card">
+          <a href="/ux-canvas?load={{ design.id }}" class="uxc-design-thumb">
+            {% if design.thumbnail %}
+              <img src="{{ design.thumbnail }}" alt="{{ design.title }}" />
+            {% else %}
+              <div class="uxc-design-thumb-empty">✦</div>
+            {% endif %}
+          </a>
+          <div class="uxc-design-info">
+            <span class="uxc-design-title">{{ design.title }}</span>
+            <span class="uxc-design-date">Updated {{ design.updated|date('M j, Y') }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>

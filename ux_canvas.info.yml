@@ -1,0 +1,8 @@
+name: 'UX Canvas'
+type: module
+description: 'A Figma-inspired wireframing and design tool. Anonymous users can create and download designs. Authenticated users can save and retrieve their work.'
+core_version_requirement: ^10 || ^11
+package: Custom
+dependencies:
+  - drupal:user
+  - drupal:system

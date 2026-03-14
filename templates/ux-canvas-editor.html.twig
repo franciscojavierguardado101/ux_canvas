@@ -1,0 +1,351 @@
+{#
+/**
+ * @file
+ * UX Canvas editor template.
+ */
+#}
+<div id="ux-canvas-app" class="uxc-app">
+
+  {# ── Top Bar ── #}
+  <header class="uxc-topbar">
+    <div class="uxc-topbar__left">
+      <div class="uxc-logo">UX Canvas</div>
+      <input type="text" id="uxc-design-title" class="uxc-title-input" value="Untitled Design" autocomplete="off" />
+    </div>
+    <div class="uxc-topbar__center">
+      <button class="uxc-btn uxc-btn--ghost" id="uxc-undo" title="Undo (Ctrl+Z)">↩</button>
+      <button class="uxc-btn uxc-btn--ghost" id="uxc-redo" title="Redo (Ctrl+Y)">↪</button>
+      <span class="uxc-divider"></span>
+      <button class="uxc-btn uxc-btn--ghost" id="uxc-zoom-out" title="Zoom Out">−</button>
+      <span id="uxc-zoom-label" class="uxc-zoom-label">100%</span>
+      <button class="uxc-btn uxc-btn--ghost" id="uxc-zoom-in" title="Zoom In">+</button>
+      <button class="uxc-btn uxc-btn--ghost" id="uxc-zoom-fit" title="Fit to Screen">⊡</button>
+    </div>
+    <div class="uxc-topbar__right">
+      {% if is_logged_in %}
+        <button class="uxc-btn uxc-btn--ghost" id="uxc-my-designs-btn">My Designs</button>
+        <button class="uxc-btn uxc-btn--primary" id="uxc-save-btn">Save</button>
+      {% else %}
+        <span class="uxc-login-hint"><a href="/user/login">Log in</a> to save your work</span>
+      {% endif %}
+      <div class="uxc-export-wrap">
+        <button class="uxc-btn uxc-btn--primary" id="uxc-export-btn">Export ▾</button>
+        <div class="uxc-export-menu" id="uxc-export-menu">
+          <button class="uxc-export-item" data-format="svg">SVG</button>
+          <button class="uxc-export-item" data-format="png">PNG</button>
+          <button class="uxc-export-item" data-format="pdf">PDF</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="uxc-workspace">
+
+    {# ── Left Tools ── #}
+    <aside class="uxc-tools">
+      <button class="uxc-tool" data-tool="select" title="Select (V)" data-active="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M4 2l16 10-7 1-4 7z"/></svg>
+      </button>
+      <button class="uxc-tool" data-tool="rect" title="Rectangle (R)">
+        <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="5" width="18" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="uxc-tool" data-tool="ellipse" title="Ellipse (E)">
+        <svg viewBox="0 0 24 24" width="18" height="18"><ellipse cx="12" cy="12" rx="9" ry="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="uxc-tool" data-tool="line" title="Line (L)">
+        <svg viewBox="0 0 24 24" width="18" height="18"><line x1="4" y1="20" x2="20" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="uxc-tool" data-tool="arrow" title="Arrow (A)">
+        <svg viewBox="0 0 24 24" width="18" height="18"><line x1="4" y1="20" x2="18" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polyline points="10,6 18,6 18,14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="uxc-tool" data-tool="text" title="Text (T)">
+        <svg viewBox="0 0 24 24" width="18" height="18"><text x="4" y="18" font-size="16" font-weight="bold" fill="currentColor">T</text></svg>
+      </button>
+      <button class="uxc-tool" data-tool="image" title="Image (I)">
+        <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="5" width="18" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="10.5" r="1.5" fill="currentColor"/><polyline points="3,17 8,12 12,16 16,11 21,17" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="uxc-tool" data-tool="pen" title="Pen / Freehand (P)">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M17 3a2.83 2.83 0 014 4L7.5 20.5 2 22l1.5-5.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <div class="uxc-tool-separator"></div>
+      <button class="uxc-tool" data-tool="frame" title="Frame (F)">
+        <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2"/></svg>
+      </button>
+      <button class="uxc-tool" data-tool="component" title="Component Library (C)">
+        <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="3" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </aside>
+
+    {# ── Canvas Area ── #}
+    <main class="uxc-canvas-wrap" id="uxc-canvas-wrap">
+      <svg id="uxc-canvas" class="uxc-canvas" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="uxc-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dde1e7" stroke-width="0.5"/>
+          </pattern>
+          <pattern id="uxc-grid-large" width="100" height="100" patternUnits="userSpaceOnUse">
+            <rect width="100" height="100" fill="url(#uxc-grid)"/>
+            <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#c8cdd5" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect id="uxc-grid-bg" width="100%" height="100%" fill="url(#uxc-grid-large)"/>
+        <g id="uxc-layer-main"></g>
+        <g id="uxc-selection-overlay"></g>
+      </svg>
+      {# Hidden image input #}
+      <input type="file" id="uxc-image-input" accept="image/*" style="display:none" />
+      {# Text editor overlay #}
+      <textarea id="uxc-text-editor" class="uxc-text-editor" style="display:none"></textarea>
+    </main>
+
+    {# ── Right Panel ── #}
+    <aside class="uxc-panel" id="uxc-panel">
+
+      {# Layers tab #}
+      <div class="uxc-panel-tabs">
+        <button class="uxc-tab active" data-tab="properties">Properties</button>
+        <button class="uxc-tab" data-tab="layers">Layers</button>
+        <button class="uxc-tab" data-tab="components">Components</button>
+      </div>
+
+      {# Properties #}
+      <div class="uxc-tab-content active" id="uxc-tab-properties">
+        <div class="uxc-no-selection" id="uxc-no-selection">
+          <p>Select an element to edit its properties</p>
+        </div>
+        <div class="uxc-properties" id="uxc-properties" style="display:none">
+          <div class="uxc-prop-group">
+            <label class="uxc-prop-label">Position</label>
+            <div class="uxc-prop-row">
+              <div class="uxc-prop-field"><span>X</span><input type="number" id="prop-x" /></div>
+              <div class="uxc-prop-field"><span>Y</span><input type="number" id="prop-y" /></div>
+            </div>
+          </div>
+          <div class="uxc-prop-group" id="prop-size-group">
+            <label class="uxc-prop-label">Size</label>
+            <div class="uxc-prop-row">
+              <div class="uxc-prop-field"><span>W</span><input type="number" id="prop-w" /></div>
+              <div class="uxc-prop-field"><span>H</span><input type="number" id="prop-h" /></div>
+            </div>
+          </div>
+          <div class="uxc-prop-group">
+            <label class="uxc-prop-label">Rotation</label>
+            <div class="uxc-prop-row">
+              <div class="uxc-prop-field"><span>°</span><input type="number" id="prop-rotate" value="0" /></div>
+            </div>
+          </div>
+          <div class="uxc-prop-group" id="prop-fill-group">
+            <label class="uxc-prop-label">Fill</label>
+            <div class="uxc-prop-row">
+              <input type="color" id="prop-fill" value="#4a90d9" class="uxc-color-input" />
+              <input type="number" id="prop-fill-opacity" value="100" min="0" max="100" class="uxc-opacity-input" />
+              <span>%</span>
+            </div>
+          </div>
+          <div class="uxc-prop-group" id="prop-stroke-group">
+            <label class="uxc-prop-label">Stroke</label>
+            <div class="uxc-prop-row">
+              <input type="color" id="prop-stroke" value="#000000" class="uxc-color-input" />
+              <input type="number" id="prop-stroke-width" value="1" min="0" max="50" class="uxc-opacity-input" />
+              <span>px</span>
+            </div>
+          </div>
+          <div class="uxc-prop-group" id="prop-text-group" style="display:none">
+            <label class="uxc-prop-label">Text</label>
+            <div class="uxc-prop-row">
+              <input type="color" id="prop-text-color" value="#000000" class="uxc-color-input" />
+              <input type="number" id="prop-font-size" value="16" min="6" max="200" class="uxc-opacity-input" />
+              <span>px</span>
+            </div>
+            <div class="uxc-prop-row" style="margin-top:6px">
+              <select id="prop-font-family" class="uxc-select">
+                <option value="Inter, sans-serif">Inter</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="Georgia, serif">Georgia</option>
+                <option value="'Courier New', monospace">Courier New</option>
+                <option value="'Times New Roman', serif">Times New Roman</option>
+              </select>
+            </div>
+            <div class="uxc-prop-row" style="margin-top:6px">
+              <button class="uxc-style-btn" data-style="bold" title="Bold"><b>B</b></button>
+              <button class="uxc-style-btn" data-style="italic" title="Italic"><i>I</i></button>
+              <button class="uxc-style-btn" data-align="start" title="Align Left">⬅</button>
+              <button class="uxc-style-btn" data-align="middle" title="Align Center">☰</button>
+              <button class="uxc-style-btn" data-align="end" title="Align Right">➡</button>
+            </div>
+          </div>
+          <div class="uxc-prop-group">
+            <label class="uxc-prop-label">Corner Radius</label>
+            <div class="uxc-prop-row">
+              <div class="uxc-prop-field"><span>R</span><input type="number" id="prop-radius" value="0" min="0" /></div>
+            </div>
+          </div>
+          <div class="uxc-prop-group">
+            <label class="uxc-prop-label">Opacity</label>
+            <div class="uxc-prop-row">
+              <input type="range" id="prop-opacity" min="0" max="100" value="100" class="uxc-range" />
+              <span id="prop-opacity-val">100%</span>
+            </div>
+          </div>
+          <div class="uxc-prop-group">
+            <label class="uxc-prop-label">Actions</label>
+            <div class="uxc-prop-row">
+              <button class="uxc-btn uxc-btn--ghost uxc-btn--sm" id="prop-bring-front">Bring Front</button>
+              <button class="uxc-btn uxc-btn--ghost uxc-btn--sm" id="prop-send-back">Send Back</button>
+            </div>
+            <div class="uxc-prop-row" style="margin-top:6px">
+              <button class="uxc-btn uxc-btn--ghost uxc-btn--sm" id="prop-duplicate">Duplicate</button>
+              <button class="uxc-btn uxc-btn--danger uxc-btn--sm" id="prop-delete">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {# Layers #}
+      <div class="uxc-tab-content" id="uxc-tab-layers">
+        <div class="uxc-layers-list" id="uxc-layers-list">
+          <p class="uxc-empty-hint">No layers yet. Start drawing!</p>
+        </div>
+      </div>
+
+      {# Components Library #}
+      <div class="uxc-tab-content" id="uxc-tab-components">
+        <div class="uxc-components-search">
+          <input type="text" id="uxc-comp-search" placeholder="Search components…" />
+        </div>
+        <div class="uxc-components-grid" id="uxc-components-grid">
+          {# Wireframe Components #}
+          <div class="uxc-comp-category">Wireframe</div>
+          <div class="uxc-comp-item" data-component="navbar">
+            <div class="uxc-comp-preview uxc-comp-preview--navbar"></div>
+            <span>Navbar</span>
+          </div>
+          <div class="uxc-comp-item" data-component="hero">
+            <div class="uxc-comp-preview uxc-comp-preview--hero"></div>
+            <span>Hero</span>
+          </div>
+          <div class="uxc-comp-item" data-component="card">
+            <div class="uxc-comp-preview uxc-comp-preview--card"></div>
+            <span>Card</span>
+          </div>
+          <div class="uxc-comp-item" data-component="button-primary">
+            <div class="uxc-comp-preview uxc-comp-preview--btn-primary"></div>
+            <span>Button</span>
+          </div>
+          <div class="uxc-comp-item" data-component="input-field">
+            <div class="uxc-comp-preview uxc-comp-preview--input"></div>
+            <span>Input</span>
+          </div>
+          <div class="uxc-comp-item" data-component="checkbox">
+            <div class="uxc-comp-preview uxc-comp-preview--checkbox"></div>
+            <span>Checkbox</span>
+          </div>
+          <div class="uxc-comp-item" data-component="modal">
+            <div class="uxc-comp-preview uxc-comp-preview--modal"></div>
+            <span>Modal</span>
+          </div>
+          <div class="uxc-comp-item" data-component="sidebar">
+            <div class="uxc-comp-preview uxc-comp-preview--sidebar"></div>
+            <span>Sidebar</span>
+          </div>
+          <div class="uxc-comp-item" data-component="table">
+            <div class="uxc-comp-preview uxc-comp-preview--table"></div>
+            <span>Table</span>
+          </div>
+          <div class="uxc-comp-item" data-component="breadcrumb">
+            <div class="uxc-comp-preview uxc-comp-preview--breadcrumb"></div>
+            <span>Breadcrumb</span>
+          </div>
+          <div class="uxc-comp-item" data-component="pagination">
+            <div class="uxc-comp-preview uxc-comp-preview--pagination"></div>
+            <span>Pagination</span>
+          </div>
+          <div class="uxc-comp-item" data-component="tabs">
+            <div class="uxc-comp-preview uxc-comp-preview--tabs"></div>
+            <span>Tabs</span>
+          </div>
+          <div class="uxc-comp-category">Shapes</div>
+          <div class="uxc-comp-item" data-component="rect-rounded">
+            <div class="uxc-comp-preview uxc-comp-preview--rect-rounded"></div>
+            <span>Rounded Rect</span>
+          </div>
+          <div class="uxc-comp-item" data-component="circle">
+            <div class="uxc-comp-preview uxc-comp-preview--circle"></div>
+            <span>Circle</span>
+          </div>
+          <div class="uxc-comp-item" data-component="triangle">
+            <div class="uxc-comp-preview uxc-comp-preview--triangle"></div>
+            <span>Triangle</span>
+          </div>
+          <div class="uxc-comp-item" data-component="star">
+            <div class="uxc-comp-preview uxc-comp-preview--star"></div>
+            <span>Star</span>
+          </div>
+          <div class="uxc-comp-category">Typography</div>
+          <div class="uxc-comp-item" data-component="heading-1">
+            <div class="uxc-comp-preview uxc-comp-preview--h1"></div>
+            <span>Heading 1</span>
+          </div>
+          <div class="uxc-comp-item" data-component="heading-2">
+            <div class="uxc-comp-preview uxc-comp-preview--h2"></div>
+            <span>Heading 2</span>
+          </div>
+          <div class="uxc-comp-item" data-component="body-text">
+            <div class="uxc-comp-preview uxc-comp-preview--body"></div>
+            <span>Body Text</span>
+          </div>
+          <div class="uxc-comp-item" data-component="label">
+            <div class="uxc-comp-preview uxc-comp-preview--label"></div>
+            <span>Label</span>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  {# My Designs Modal #}
+  {% if is_logged_in %}
+  <div class="uxc-modal" id="uxc-designs-modal" style="display:none">
+    <div class="uxc-modal-backdrop" id="uxc-modal-backdrop"></div>
+    <div class="uxc-modal-box">
+      <div class="uxc-modal-header">
+        <h2>My Designs</h2>
+        <button class="uxc-modal-close" id="uxc-modal-close">✕</button>
+      </div>
+      <div class="uxc-modal-body">
+        <button class="uxc-btn uxc-btn--primary" id="uxc-new-design-btn">+ New Design</button>
+        <div class="uxc-designs-grid" id="uxc-designs-grid">
+          {% if designs is empty %}
+            <p class="uxc-empty-hint">No saved designs yet.</p>
+          {% else %}
+            {% for design in designs %}
+              <div class="uxc-design-card" data-id="{{ design.id }}">
+                <div class="uxc-design-thumb">
+                  {% if design.thumbnail %}
+                    <img src="{{ design.thumbnail }}" alt="{{ design.title }}" />
+                  {% else %}
+                    <div class="uxc-design-thumb-empty">◻</div>
+                  {% endif %}
+                </div>
+                <div class="uxc-design-info">
+                  <span class="uxc-design-title">{{ design.title }}</span>
+                  <span class="uxc-design-date">{{ design.updated }}</span>
+                </div>
+                <div class="uxc-design-actions">
+                  <button class="uxc-btn uxc-btn--ghost uxc-btn--sm uxc-load-btn" data-id="{{ design.id }}">Open</button>
+                  <button class="uxc-btn uxc-btn--danger uxc-btn--sm uxc-delete-btn" data-id="{{ design.id }}">Delete</button>
+                </div>
+              </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {# Toast notification #}
+  <div class="uxc-toast" id="uxc-toast"></div>
+
+</div>

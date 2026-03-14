@@ -1,0 +1,11 @@
+ux_canvas:
+  version: VERSION
+  css:
+    theme:
+      css/ux_canvas.css: {}
+  js:
+    js/ux_canvas.js: { attributes: { defer: false } }
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupalSettings

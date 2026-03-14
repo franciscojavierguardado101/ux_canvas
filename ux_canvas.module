@@ -1,0 +1,39 @@
+<?php
+
+/**
+ * @file
+ * UX Canvas module — Figma-inspired design tool for Drupal.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_help().
+ */
+function ux_canvas_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    case 'help.page.ux_canvas':
+      return '<p>' . t('A Figma-inspired design tool. Visit <a href=":url">/ux-canvas</a> to start designing.', [':url' => '/ux-canvas']) . '</p>';
+  }
+}
+
+/**
+ * Implements hook_theme().
+ */
+function ux_canvas_theme() {
+  return [
+    'ux_canvas_editor' => [
+      'variables' => [
+        'is_logged_in' => FALSE,
+        'designs' => [],
+      ],
+      'template' => 'ux-canvas-editor',
+    ],
+    'ux_canvas_my_designs' => [
+      'variables' => [
+        'designs' => [],
+      ],
+      'template' => 'ux-canvas-my-designs',
+    ],
+  ];
+}

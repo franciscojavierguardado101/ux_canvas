@@ -1,0 +1,43 @@
+ux_canvas.editor:
+  path: '/ux-canvas'
+  defaults:
+    _controller: '\Drupal\ux_canvas\Controller\UxCanvasController::editor'
+    _title: 'UX Canvas — Design Tool'
+  requirements:
+    _access: 'TRUE'
+
+ux_canvas.save:
+  path: '/ux-canvas/save'
+  defaults:
+    _controller: '\Drupal\ux_canvas\Controller\UxCanvasController::save'
+    _title: 'Save Design'
+  requirements:
+    _user_is_logged_in: 'TRUE'
+  methods: [POST]
+
+ux_canvas.load:
+  path: '/ux-canvas/load/{id}'
+  defaults:
+    _controller: '\Drupal\ux_canvas\Controller\UxCanvasController::load'
+    _title: 'Load Design'
+  requirements:
+    _user_is_logged_in: 'TRUE'
+    id: \d+
+
+ux_canvas.list:
+  path: '/ux-canvas/my-designs'
+  defaults:
+    _controller: '\Drupal\ux_canvas\Controller\UxCanvasController::myDesigns'
+    _title: 'My Designs'
+  requirements:
+    _user_is_logged_in: 'TRUE'
+
+ux_canvas.delete:
+  path: '/ux-canvas/delete/{id}'
+  defaults:
+    _controller: '\Drupal\ux_canvas\Controller\UxCanvasController::delete'
+    _title: 'Delete Design'
+  requirements:
+    _user_is_logged_in: 'TRUE'
+    id: \d+
+  methods: [POST]
